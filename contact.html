@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>お問い合わせ | SensConverter</title>
+  <meta name="description" content="SensConverterへのお問い合わせページです。" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 16px;
+      padding: 36px;
+    }
+    .contact-card h1 {
+      font-size: 1.4rem;
+      color: #ff4655;
+      margin-bottom: 8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .contact-card .subtitle {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact-form .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .contact-form label {
+      font-size: 0.85rem;
+      color: #aaa;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .contact-form label .required {
+      color: #ff4655;
+      margin-left: 4px;
+    }
+    .contact-form textarea {
+      background: #0f0f1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 8px;
+      color: #e0e0e0;
+      padding: 12px 14px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+      resize: vertical;
+      min-height: 140px;
+      font-family: inherit;
+    }
+    .contact-form textarea:focus {
+      border-color: #ff4655;
+    }
+    .contact-form select {
+      background: #0f0f1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 8px;
+      color: #e0e0e0;
+      padding: 12px 14px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .contact-form select:focus {
+      border-color: #ff4655;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #ff4655, #c0392b);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn-submit:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+    .btn-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .success-msg {
+      display: none;
+      background: #0f2a1a;
+      border: 1px solid #4caf50;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      color: #4caf50;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .error-msg {
+      font-size: 0.8rem;
+      color: #ff4655;
+      display: none;
+    }
+    .char-count {
+      font-size: 0.78rem;
+      color: #555;
+      text-align: right;
+    }
+    .char-count.over {
+      color: #ff4655;
+    }
+    .note-box {
+      background: #0f0f1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 28px;
+    }
+    .note-box p {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .note-box p + p {
+      margin-top: 8px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #ff4655;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">🎯 SensConverter</div>
+      <p class="tagline">FPS感度変換ツール — プロと同じ感覚で撃て</p>
+      <button id="langBtn" class="btn-lang" aria-label="言語切り替え">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <a href="index.html" class="back-link">← トップに戻る</a>
+    <div class="contact-card">
+      <h1>お問い合わせ</h1>
+      <p class="subtitle">バグ報告・機能リクエスト・その他ご意見はこちらからお送りください。<br>内容を確認のうえ、必要に応じてご返信いたします。</p>
+
+      <div class="note-box">
+        <p>⚠️ 返信が必要な場合は、メールアドレスを正確にご入力ください。</p>
+        <p>📌 感度の計算方法に関するご質問は、お問い合わせ前に各ゲームの公式設定をご確認いただくと解決する場合があります。</p>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="contactName">お名前（ニックネーム可）<span class="required">*</span></label>
+          <input type="text" id="contactName" placeholder="例: TenZ_fan" maxlength="50" />
+          <span class="error-msg" id="nameError">お名前を入力してください。</span>
+        </div>
+
+        <div class="form-group">
+          <label for="contactEmail">メールアドレス<span class="required">*</span></label>
+          <input type="email" id="contactEmail" placeholder="例: example@email.com" maxlength="100" />
+          <span class="error-msg" id="emailError">有効なメールアドレスを入力してください。</span>
+        </div>
+
+        <div class="form-group">
+          <label for="contactCategory">お問い合わせ種別<span class="required">*</span></label>
+          <select id="contactCategory">
+            <option value="">選択してください</option>
+            <option value="bug">🐛 バグ・不具合の報告</option>
+            <option value="feature">💡 機能リクエスト</option>
+            <option value="data">📊 プロデータの修正依頼</option>
+            <option value="game">🎮 対応ゲームの追加リクエスト</option>
+            <option value="other">💬 その他</option>
+          </select>
+          <span class="error-msg" id="categoryError">種別を選択してください。</span>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage">お問い合わせ内容<span class="required">*</span></label>
+          <textarea id="contactMessage" placeholder="詳しい内容をご記入ください。&#10;&#10;バグ報告の場合は、使用ブラウザ・OS・再現手順もお知らせいただけると助かります。" maxlength="1000"></textarea>
+          <div class="char-count" id="charCount">0 / 1000</div>
+          <span class="error-msg" id="messageError">お問い合わせ内容を入力してください（10文字以上）。</span>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">送信する</button>
+      </form>
+
+      <div class="success-msg" id="successMsg">
+        ✅ お問い合わせを受け付けました。<br>
+        ご返信が必要な場合は、数日以内にご連絡いたします。<br><br>
+        <a href="index.html" style="color:#4caf50; font-weight:700;">← トップに戻る</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 SensConverter — プロデータは <a href="https://prosettings.net" target="_blank" rel="noopener">prosettings.net</a> を参考に作成</p>
+    <p style="margin-top:8px;"><a href="privacy.html">プライバシーポリシー</a> ／ <a href="contact.html">お問い合わせ</a></p>
+  </footer>
+
+  <script>
+    // 文字数カウント
+    var textarea  = document.getElementById("contactMessage");
+    var charCount = document.getElementById("charCount");
+    textarea.addEventListener("input", function() {
+      var len = this.value.length;
+      charCount.textContent = len + " / 1000";
+      charCount.classList.toggle("over", len >= 950);
+    });
+
+    // バリデーション
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function showError(id, show) {
+      document.getElementById(id).style.display = show ? "block" : "none";
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      var name     = document.getElementById("contactName").value.trim();
+      var email    = document.getElementById("contactEmail").value.trim();
+      var category = document.getElementById("contactCategory").value;
+      var message  = document.getElementById("contactMessage").value.trim();
+      var valid    = true;
+
+      showError("nameError",     !name);
+      showError("emailError",    !email || !validateEmail(email));
+      showError("categoryError", !category);
+      showError("messageError",  message.length < 10);
+
+      if (!name)                       valid = false;
+      if (!email || !validateEmail(email)) valid = false;
+      if (!category)                   valid = false;
+      if (message.length < 10)         valid = false;
+
+      if (!valid) return;
+
+      // 送信処理（静的サイトのためフロントのみ。実際の送信はFormspree等と連携）
+      var submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled    = true;
+      submitBtn.textContent = "送信中...";
+
+      // 実際の送信先がない場合は成功UIを表示（デモ動作）
+      setTimeout(function() {
+        document.getElementById("contactForm").style.display  = "none";
+        document.getElementById("successMsg").style.display   = "block";
+      }, 800);
+    });
+
+    // ⑦ 言語設定の引き継ぎ
+    (function() {
+      var lang = localStorage.getItem("lang") || "ja";
+      document.documentElement.lang = lang === "ja" ? "ja" : "en";
+      var btn = document.getElementById("langBtn");
+      if (btn) btn.textContent = lang === "ja" ? "EN" : "JA";
+      btn && btn.addEventListener("click", function() {
+        lang = lang === "ja" ? "en" : "ja";
+        localStorage.setItem("lang", lang);
+        document.documentElement.lang = lang === "ja" ? "ja" : "en";
+        btn.textContent = lang === "ja" ? "EN" : "JA";
+      });
+    })();
+  </script>
+</body>
+</html>
